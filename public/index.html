@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexaFlow - Modern SaaS Platform</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;510;600&display=swap" rel="stylesheet">
+    
+    <style>
+        /* CSS Variables - Linear Dark Theme */
+        :root {
+            --bg-marketing: #010102;
+            --bg-panel: #0f1011;
+            --bg-surface: #191a1b;
+            --text-primary: #f7f8f8;
+            --text-secondary: #d0d6e0;
+            --brand-accent: #5e6ad2;
+            --border-standard: rgba(255,255,255,0.08);
+            --font-inter: 'Inter', system-ui, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font-inter);
+            background: var(--bg-marketing);
+            color: var(--text-primary);
+            line-height: 1.6;
+        }
+
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+        nav {
+            position: fixed; top: 0; width: 100%;
+            background: rgba(15,16,17,0.95);
+            backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-standard);
+            z-index: 1000;
+            height: 60px;
+            display: flex; align-items: center;
+        }
+
+        .nav-container {
+            display: flex; justify-content: space-between; align-items: height;
+            width: 100%;
+        }
+
+        .logo { font-weight: 600; font-size: 18px; padding-left: 1rem; }
+
+        .hero {
+            min-height: 100vh; display: flex; align-items: center; justify-content: center;
+            padding-top: 6rem;
+        }
+
+        .content h1 {
+            font-size: clamp(2.5rem, 5vw, 3.5rem); margin-bottom: 1rem;
+            color: var(--text-primary);
+        }
+
+        .content p { font-size: 1.1rem; color: var(--text-secondary); margin-bottom: 2rem; }
+
+        .btn {
+            display: inline-block; padding: 0.75rem 1.5rem; border-radius: 6px;
+            text-decoration: none; margin-right: 1rem; cursor: pointer;
+        }
+
+        .btn-primary { background: var(--brand-accent); color: white; }
+        .btn-ghost { background: rgba(255,255,255,0.02); border: 1px solid var(--border-standard); color: var(--text-primary); }
+
+        .section { padding: 4rem 0; }
+
+        .features-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem; margin-top: 3rem;
+        }
+
+        .card {
+            background: rgba(255,255,255,0.02); border: 1px solid var(--border-standard);
+            border-radius: 8px; padding: 2rem; text-align: center;
+        }
+
+        .pricing { background: linear-gradient(var(--bg-marketing), var(--bg-panel)); }
+
+        @media (max-width: 768px) { .nav-container { padding: 0 1rem; } }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container nav-container">
+            <div class="logo">NexaFlow</div>
+            <div style="padding: 0 1rem;">
+                <a href="#" class="btn btn-ghost" style="color:var(--text-primary)">Login</a>
+                <a href="#" class="btn btn-primary" onclick="alert('Demo feature')">Get Started</a>
+            </div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container content">
+            <h1>Build smarter, faster together</h1>
+            <p>The next-generation collaboration platform for modern teams.</p>
+            <div>
+                <a href="#" class="btn btn-primary" onclick="alert('Signup demo')">Start Free Trial</a>
+                <a href="#" class="btn btn-ghost" onclick="alert('Demo video')">View Demo</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="section">
+        <div class="container">
+            <h2 style="font-size: 2rem; text-align: center; margin-bottom: 1rem;">Powerful Features</h2>
+            <p style="text-align: center; color: var(--text-secondary); max-width: 600px; margin: 0 auto 3rem;">Everything you need to build exceptional experiences.</p>
+            
+            <div class="features-grid">
+                <div class="card">⚡ Lightning Fast</div>
+                <div class="card">🔒 Bank-Level Security</div>
+                <div class="card">🎯 Precision Analytics</div>
+                <div class="card">🔄 Seamless Integration</div>
+                <div class="card">🌙 Native Dark Mode</div>
+                <div class="card">📱 Mobile First</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section pricing">
+        <div class="container">
+            <h2 style="font-size: 2rem; text-align: center; margin-bottom: 3rem;">Simple Pricing</h2>
+            <div class="features-grid">
+                <div class="card"><h3>Starter</h3><p style="margin-top:1rem">$0/month</p></div>
+                <div class="card" style="border: 1px solid var(--brand-accent);"><h3>Professional</h3><p style="margin-top:1rem">$29/user/mo</p></div>
+                <div class="card"><h3>Enterprise</h3><p style="margin-top:1rem">Custom</p></div>
+            </div>
+        </div>
+    </section>
+
+    <footer style="text-align: center; padding: 2rem; color: var(--text-muted); font-size: 0.9rem;">
+        &copy; 2024 NexaFlow Inc. All rights reserved.
+    </footer>
+
+    <script>
+        window.addEventListener('scroll', () => {
+            const nav = document.querySelector('nav');
+            nav.style.background = window.scrollY > 50 ? 'rgba(15,16,17,0.98)' : 'rgba(15,16,17,0.95)';
+        });
+    </script>
+</body>
+</html>

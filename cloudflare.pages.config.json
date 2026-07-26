@@ -1,0 +1,26 @@
+{
+  "build": {
+    "command": "npm install && npm run build",
+    "output_directory": "public",
+    "root_directory": ".",
+    "environment": {
+      "NODE_VERSION": "18"
+    }
+  },
+  "routes": [
+    {
+      "pattern": "^/api/.*$",
+      "script": "src/server.js",
+      "method": "all"
+    },
+    {
+      "pattern": "^(?!.*\\.(js|css|png|jpg|jpeg|gif|svg|ico|woff2?|ttf|eot)$).*",
+      "script": "src/server.js",
+      "method": "get"
+    }
+  ],
+  "triggers": {
+    "production": "main",
+    "staging": "develop"
+  }
+}
